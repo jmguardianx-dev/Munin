@@ -1,0 +1,26 @@
+# Local tools downloaded by Muninn (~200 MB)
+bin/
+
+# Personal user configuration & state (never commit personal paths)
+settings.json
+queue.json
+sites.txt
+crash.log
+
+# Compiled helper DLL cache
+cache/
+
+# Build & packaging artifacts
+dist/
+installer/build/
+installer/built.hash
+Muninn Setup.exe
+*.new.exe
+*.bak
+*.tmp
+*.converting.*
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
