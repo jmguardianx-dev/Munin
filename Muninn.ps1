@@ -1,5 +1,5 @@
 <#
-    Muninn 2.1 - Fetch anything. Shrink everything.
+    Muninn 2.2 - Fetch anything. Shrink everything.
     Created by Joel Michael (jmguardianx@gmail.com)
     Named after Odin's raven of memory. Start it by double-clicking "Muninn.exe" (or "Muninn.bat").
     Tools live in the "bin" folder next to this file: yt-dlp.exe, ffmpeg.exe, ffprobe.exe, deno.exe
@@ -18,7 +18,7 @@ $Deno         = Join-Path $Bin 'deno.exe'
 $SettingsPath = Join-Path $AppDir 'settings.json'
 $QueuePath    = Join-Path $AppDir 'queue.json'
 $CrashLog     = Join-Path $AppDir 'crash.log'
-$AppVersion   = '2.1'
+$AppVersion   = '2.2'
 $AppEmail     = 'jmguardianx@gmail.com'
 $IconPath     = Join-Path $AppDir 'Muninn.ico'
 $SitesCache   = Join-Path $AppDir 'sites.txt'
@@ -131,7 +131,7 @@ try {
     $ui.ThumbBox.IsChecked    = [bool]$S.EmbedThumb
     $ui.MetaBox.IsChecked     = [bool]$S.EmbedMeta
     $ui.SubsBox.IsChecked     = [bool]$S.Subs
-    $ui.SubsBox.ToolTip       = 'Subtitle languages: ' + [string]$S.SubLangs + ' (edit "SubLangs" in settings.json to customize)'
+    $ui.SubsBox.ToolTip       = 'Subtitle languages: ' + [string]$S.SubLangs + ' (change "SubLangs" in settings.json for other languages)'
     $ui.LiveBox.IsChecked     = [bool]$S.LiveFromStart
     $ui.PlaylistBox.IsChecked = [bool]$S.Playlist
     $ui.AutoUpdBox.IsChecked  = [bool]$S.AutoUpdate
@@ -333,7 +333,7 @@ try {
                     AudioKbps = $j.AudioKbps; Retries = $j.Retries; Kind = $j.Kind
                     Duration = $j.Duration; SourceFile = $j.SourceFile; SourceSize = $j.SourceSize
                     Status = $(if ($j.Status -in @('Downloading', 'Converting', 'Compressing', 'Waiting')) { 'Stopped' } else { $j.Status })
-                    Progress = $(if ($j.Status -in @('Downloading', 'Converting', 'Compressing', 'Waiting')) { 'Saved — click Retry' } else { $j.Progress })
+                    Progress = $(if ($j.Status -in @('Downloading', 'Converting', 'Compressing', 'Waiting')) { 'Saved. Click Retry' } else { $j.Progress })
                 })
             }
             if ($save.Count -eq 0) {
@@ -1191,7 +1191,7 @@ try {
         if ($audioKey -eq 'copy' -and $CmpFiles.Count -gt 0) {
             $incompat = @($CmpFiles | Where-Object { $_.AudioCodec -and -not (Test-Mp4CompatibleAudio $_.AudioCodec) })
             if ($incompat.Count -gt 0) {
-                $hint += ('  Note: {0} file(s) use MP4-incompatible audio ({1}), so Muninn will convert sound to AAC 160 kbps.' -f $incompat.Count, $incompat[0].AudioCodec)
+                $hint += ('  Note: {0} file(s) have {1} sound, which MP4 cannot hold, so it will be converted to AAC 160 kbps.' -f $incompat.Count, $incompat[0].AudioCodec)
             }
         }
         $ui.CPresetHint.Text = $hint
@@ -1364,7 +1364,7 @@ try {
             [void]$outSet.Add($out)
             $effAudio = Resolve-CompressAudio $audio $f.AudioCodec '.mp4'
             if ($audio -eq 'copy' -and $effAudio -ne 'copy') {
-                Log ("Note: '$($f.Name)' uses $($f.AudioCodec) audio (not MP4-compatible) — converting sound to AAC 160 kbps.")
+                Log ("Note: '$($f.Name)' uses $($f.AudioCodec) audio, which MP4 can't hold. Converting the sound to AAC 160 kbps.")
             }
             $job = New-Object Muninn.Job
             $job.Kind = 'compress'; $job.Url = $f.Path; $job.SourceFile = $f.Path; $job.SourceSize = $f.Size; $job.Duration = $f.Duration

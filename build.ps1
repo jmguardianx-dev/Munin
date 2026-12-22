@@ -7,7 +7,7 @@
     Run on Windows with PowerShell:  .\build.ps1
 #>
 param(
-    [string]$Version = '2.1'
+    [string]$Version = '2.2'
 )
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSCommandPath

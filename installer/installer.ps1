@@ -5,7 +5,7 @@ param(
 )
 # Muninn Setup - installs or removes Muninn for the current user. Created by Joel Michael (jmguardianx@gmail.com)
 $ErrorActionPreference = 'Stop'
-$AppName = 'Muninn'; $AppVersion = '2.1'; $Publisher = 'Joel Michael'; $Contact = 'jmguardianx@gmail.com'
+$AppName = 'Muninn'; $AppVersion = '2.2'; $Publisher = 'Joel Michael'; $Contact = 'jmguardianx@gmail.com'
 $RegKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Muninn'
 $StartLnk = Join-Path ([Environment]::GetFolderPath('Programs')) 'Muninn.lnk'
 $DeskLnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Muninn.lnk'
@@ -178,7 +178,7 @@ $xaml = @'
           <TextBlock x:Name="Note" Foreground="{StaticResource Sub}" FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0"/>
         </StackPanel>
         <DockPanel Grid.Row="2">
-          <TextBlock DockPanel.Dock="Left" x:Name="Credit" Text="Version 2.1  |  by Joel Michael" Foreground="#7A766F" FontSize="11.5" VerticalAlignment="Center"/>
+          <TextBlock DockPanel.Dock="Left" x:Name="Credit" Text="Version 2.2  |  by Joel Michael" Foreground="#7A766F" FontSize="11.5" VerticalAlignment="Center"/>
           <Button x:Name="GoBtn" DockPanel.Dock="Right" Content="Install" Style="{StaticResource Main}" HorizontalAlignment="Right"/>
         </DockPanel>
       </Grid>

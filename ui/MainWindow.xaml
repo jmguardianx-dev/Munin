@@ -5,7 +5,7 @@
         FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" Foreground="{DynamicResource Text}"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
   <Window.Resources>
-    <!-- Muninn 2.1 "Runestone and raven". Theme brushes are swapped at runtime (Apply-Theme); these are the light values. -->
+    <!-- Muninn 2.2 "Runestone and raven". Theme brushes are swapped at runtime (Apply-Theme); these are the light values. -->
     <SolidColorBrush x:Key="WindowBg" Color="#EEECE8"/>
     <SolidColorBrush x:Key="CardBg" Color="#FAF9F7"/>
     <SolidColorBrush x:Key="CardBorder" Color="#DFDBD4"/>
@@ -1027,9 +1027,9 @@
             <Button x:Name="AboutCopy" Content="Copy" Padding="12,6" Margin="0"/>
           </StackPanel>
           <TextBlock Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,18,0,0"
-                     Text="Named after Muninn, one of Odin's two ravens, who flies across the world and brings back what he finds."/>
+                     Text="Named after one of Odin's two ravens, who flies out every day and comes back with news."/>
           <TextBlock Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,8,0,0" FontSize="11.5"
-                     Text="Powered by the free, open-source tools yt-dlp, FFmpeg and Deno. Compression presets follow HandBrake's official ones."/>
+                     Text="Uses yt-dlp, FFmpeg and Deno, which are free and open source. The compression presets use HandBrake's quality settings."/>
           <Button x:Name="AboutClose" Content="Close" HorizontalAlignment="Center" Margin="0,18,0,0" Padding="22,8"/>
         </StackPanel>
       </Border>
